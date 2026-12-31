@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive mini e-commerce shopping app built with HTML, CSS and JavaScript.">
+  <title>Little Things | Mini Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Little Things home"><span class="brand-mark">L</span> little things<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="#shop">Shop</a><a href="#about">About</a></nav>
+    <button class="cart-pill" id="cartJump" type="button" aria-label="Go to shopping cart">
+      <span aria-hidden="true">🛍</span> Cart <span class="cart-count" id="headerCartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SMALL FINDS, BIG JOY</p>
+        <h1>Everyday essentials.<br><em>A little more lovely.</em></h1>
+        <p class="hero-text">Thoughtful picks for your desk, your day, and all the little moments in between.</p>
+        <a class="primary-link" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a shopping bag and everyday products" role="img">
+        <div class="sun"></div><div class="art-card art-card-one">✦<small>good<br>things</small></div>
+        <div class="art-card art-card-two">☕</div><div class="art-card art-card-three">✎</div>
+        <div class="art-bag"><span>little<br>things</span></div>
+        <span class="spark spark-one">✳</span><span class="spark spark-two">✧</span>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your favourites</h2></div>
+        <p class="muted">Useful things, chosen with care.</p>
+      </div>
+      <div class="shop-layout">
+        <section class="catalogue" aria-label="Product catalogue">
+          <div class="catalogue-tools">
+            <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+            <label class="sr-only" for="categoryFilter">Filter by category</label>
+            <select id="categoryFilter"><option value="all">All categories</option></select>
+          </div>
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        </section>
+
+        <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+          <div class="cart-title"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart <span id="cartHeadingCount">(0)</span></h2></div><span class="cart-icon">🛒</span></div>
+          <div id="cartItems" class="cart-items"><div class="empty-cart"><span>🧺</span><strong>Your cart is empty</strong><p>Add something lovely to get started.</p></div></div>
+          <div class="cart-summary">
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+            <div class="summary-row"><span>Delivery</span><strong id="delivery">₹0.00</strong></div>
+            <p class="delivery-note" id="deliveryNote">Free delivery on orders of ₹500 or more.</p>
+            <div class="summary-row grand-total"><span>Total</span><strong id="grandTotal">₹0.00</strong></div>
+            <button class="checkout-button" id="checkoutButton" type="button" disabled>Preview checkout <span>→</span></button>
+            <p class="demo-note">Demo checkout · No payment is collected</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about"><span class="about-star">✳</span><div><p class="eyebrow">A NOTE FROM OUR LITTLE SHOP</p><h2>Good design. Useful things. <em>Simple joys.</em></h2></div><p>This is a learning project created to practise dynamic rendering, cart state, calculations and browser storage.</p></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#">little things<span class="brand-dot">.</span></a><p>Made for learning · Demo store · 2026</p></footer>
+
+  <dialog id="checkoutDialog" class="checkout-dialog" aria-labelledby="checkoutTitle">
+    <div class="modal-top"><div><p class="eyebrow">ORDER SUMMARY</p><h2 id="checkoutTitle">Your checkout preview</h2></div><button id="closeDialog" class="close-button" type="button" aria-label="Close checkout preview">×</button></div>
+    <p class="modal-disclaimer">This is a demonstration only. No payment or personal card details are requested.</p>
+    <div id="checkoutLines" class="checkout-lines"></div>
+    <div class="modal-totals"><div class="summary-row"><span>Subtotal</span><strong id="modalSubtotal">₹0.00</strong></div><div class="summary-row"><span>Delivery</span><strong id="modalDelivery">₹0.00</strong></div><div class="summary-row grand-total"><span>Total</span><strong id="modalTotal">₹0.00</strong></div></div>
+    <button id="finishPreview" class="checkout-button" type="button">Got it</button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
